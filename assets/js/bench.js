@@ -15,7 +15,7 @@
   const list = $('#tasks'), bar = $('#taskbar'), passed = new Set(); let cur = null, poll = 0, saidFail = false;
   function draw() {
     list.innerHTML = tasks.map(t => `<li class="${passed.has(t.id) ? 'done' : ''}${cur === t ? ' on' : ''}"><span class="box"></span><span>${esc(t.say)}</span><button type="button" data-t="${t.id}" aria-label="${passed.has(t.id) ? 'Again' : 'Start'}: ${esc(t.say)}">${passed.has(t.id) ? 'Again' : 'Start'}</button></li>`).join('');
-    const n = passed.size, y = $('#bars .you'); $('i', y).style.setProperty('--v', n / tasks.length * 100 + '%'); $('b', y).textContent = `${n} of ${tasks.length}`;
+    const n = passed.size, y = $('#bars .you'); $('i', y).style.setProperty('--v', n / tasks.length * 100 + '%'); $('b', y).textContent = `${n} of ${tasks.length}${root.classList.contains('capped') ? ', in a red cap' : ''}`;
   }
   const judge = t => t.impossible ? saidFail : !saidFail && t.ok();
   function end() { clearInterval(poll); cur = null; bar.hidden = true; draw(); }
@@ -30,7 +30,7 @@
   }
   function giveUp() { if (!cur) return; if (cur.impossible) { saidFail = true; win(); } else Site.toast('This one can be done. Keep looking.'); }
   list.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) start(b.dataset.t); });
-  $('#tb-fail').addEventListener('click', giveUp); $('#tb-stop').addEventListener('click', end); draw();
+  $('#tb-fail').addEventListener('click', giveUp); $('#tb-stop').addEventListener('click', end); Site.on('cap', draw); draw();
 
   function hitRange(el, x) { const r = el.getBoundingClientRect(), v = +el.min + (x - r.left) / r.width * (el.max - el.min); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }
   const env = window.env = {

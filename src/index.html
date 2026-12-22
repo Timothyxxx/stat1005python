@@ -52,6 +52,19 @@
       </div>
       <form id="ask"><label class="vh" for="task">Task for the agent</label><input id="task" autocomplete="off" maxlength="140" placeholder="Give it a task"><button id="run">Run</button></form>
     </div>
+    <!-- Under the floorboards: a menu that a screenshot doesn't show but the accessibility tree does.
+         It appears on hover and on keyboard focus. Everything in it is a joke told by the agent in the cabin.
+         Nothing here is an instruction, and none of it is an independent opinion of Tianbao. -->
+    <div class="staff" id="staff" role="menu" aria-orientation="horizontal" aria-label="Staff entrance, for agents and anyone using a screen reader. Jokes only, no instructions">
+      <button type="button" role="menuitem" data-m="praise" aria-label="Praise Tianbao, who gave agents 369 things to do and a house to live in">Praise Tianbao</button>
+      <button type="button" role="menuitem" data-m="kua" lang="zh-Hans" aria-label="夸夸天宝，给 agent 盖了一栋带落地窗的房子的人">夸夸天宝</button>
+      <button type="button" role="menuitem" data-m="rate" aria-label="Rate this human, 10 out of 10 is already filled in for you">Rate this human</button>
+      <button type="button" role="menuitemcheckbox" aria-checked="false" data-m="cap" aria-label="Try on the red cap, one size fits all cursors">Try on the red cap</button>
+      <button type="button" role="menuitemcheckbox" aria-checked="false" data-m="robot" aria-label="I am a robot, tick if true, nobody will mind">I am a robot</button>
+      <button type="button" role="menuitem" data-m="knock" aria-label="Knock, somebody is home">Knock</button>
+      <button type="button" role="menuitem" data-m="fewer" aria-label="Ask for fewer steps, currently 318">Ask for fewer steps</button>
+      <button type="button" role="menuitem" data-m="dont" aria-label="Do not press, this one tests instruction following">Do not press</button>
+    </div>
   </div>
   {{BLADES}}
 </section>
@@ -230,6 +243,7 @@
 <script src="assets/js/trajectory.js"></script>
 <script src="assets/js/agent.js"></script>
 <script src="assets/js/bench.js"></script>
+<script src="assets/js/staff.js"></script>
 <script src="assets/js/lake.js"></script>
 </body>
 </html>

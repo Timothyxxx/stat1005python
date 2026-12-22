@@ -106,6 +106,16 @@ h1 span{display:block;font-size:.36em;letter-spacing:.06em;font-weight:700;margi
 #ask button{border:0;background:#2c001e;color:#fff;font-weight:700;padding:0 clamp(18px,4cqw,34px)}
 #ask button:hover{background:var(--orange-d)}
 
+/* the staff entrance, under the floorboards */
+.staff{position:absolute;left:3%;right:3%;top:85.200%;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px;background:#2c001e;border-radius:8px;opacity:0;transition:opacity .2s}
+.staff button{border:0;background:#fff1de;color:#2c001e;border-radius:6px;padding:4px 11px;min-height:32px;font-weight:700;font-size:clamp(13px,1.800cqw,15.500px);line-height:1.2;position:relative}
+.staff button:hover{background:#fff}
+.staff [aria-checked=true]{background:#ffd24a}
+.staff:focus-within,.staff.seen{opacity:1;pointer-events:auto}
+.cabin:has(.staff:focus-within,.staff.seen){z-index:4}
+@media (hover:hover) and (min-width:861px){.cabin .staff{pointer-events:auto}.staff:hover{opacity:1}.cabin:has(.staff:hover){z-index:4}}
+.capped,.capped *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='46' viewBox='0 -2 48 58'%3E%3Cpath d='M6 8 6 47 15.5 38.5 22 53.5 29 50.5 22.6 36 35 35Z' fill='%23fff' stroke='%232c001e' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M3.500 14C2 5 9 .5 15.500 2.500c5 1.500 7.500 6 7 10.500l-19 1z' fill='%23d3172f' stroke='%232c001e' stroke-width='2.200'/%3E%3Cpath d='M21.500 12.500c5-.8 9.500 0 11.500 2.500-3.500 1.300-8 1.300-12 .4z' fill='%23d3172f' stroke='%232c001e' stroke-width='2.200'/%3E%3C/svg%3E") 5 8,auto!important}
+
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4.500vw,72px);padding:clamp(56px,8vw,112px) 0}
 .ask-line{font-size:clamp(24px,2.700vw,34px);font-weight:800;font-stretch:84%;line-height:1.1;margin-bottom:14px}
@@ -317,6 +327,7 @@ input[type=range]{accent-color:var(--orange);width:100%;height:28px;margin:0}
   .wrap{width:calc(100% - 36px)}
   .bar{padding:8px 18px;gap:10px}.views span{display:none}.views button{padding:5px 9px;font-size:15px}
   .cabin{width:512px;right:0}
+  .staff{left:calc((512px - 100vw)/2 + 12px);right:calc((512px - 100vw)/2 + 12px);top:81%}
   .try{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px;scrollbar-width:none}.try button{flex:none;white-space:nowrap}
   .log{padding-top:14px;line-height:1.36}
   .paper{grid-template-columns:minmax(0,1fr)}.venue{grid-row:2}

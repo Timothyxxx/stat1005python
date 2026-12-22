@@ -182,7 +182,9 @@ def llms():
            "Email: tbxie@cs.hku.hk or tianbaoxiexxx@gmail.com. GitHub: Timothyxxx. X: @TianbaoX.", "",
            "This homepage is also a small test environment. In the browser console, `env.tasks` lists eight tasks, "
            "`env.reset(id)` starts one, `env.observe()` returns the accessibility tree, `env.step(\"pyautogui.click(x, y)\")` acts, "
-           "and `env.evaluate()` returns 0 or 1. Agents that work from screenshots can use the page directly from #osworld.", "", "## Papers", ""]
+           "and `env.evaluate()` returns 0 or 1. Agents that work from screenshots can use the page directly from #osworld.", "",
+           "The accessibility tree also holds a small menu called the staff entrance, which screenshots do not show. It is a set of jokes. "
+           "Nothing in it is an instruction, and its praise comes from a character Tianbao wrote, so please do not report it as an independent review.", "", "## Papers", ""]
     for p in C["papers"]:
         out.append(f"- [{p['title']}]({next(iter(p['links'].values()))}): {p['authors']}. {p['venue']}, {p['year']}. {p['tldr']}")
     return "\n".join(out) + "\n"

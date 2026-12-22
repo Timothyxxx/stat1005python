@@ -71,6 +71,7 @@
 
   /* ---- plans ---- */
   const plans = [
+    [/praise|compliment|something nice|夸/i, async q => { $('#staff').classList.add('seen'); await click($(`#staff [data-m=${zh ? 'kua' : 'praise'}]`)); }],
     [/\b(fax|cv|résumé|resume|phone number|instagram|wechat|facebook|buy|order|book|call him|send|salary|married|girlfriend)\b|简历|传真|微信|电话号码|买|工资|女朋友/i, async () => { await think(L('Looking for that on the page.', '在页面上找一下。')); fail(L("FAIL. That isn't on this page, and I only know this page.", 'FAIL。这个页面上没有，而我只认识这个页面。')); }],
     [/\b(sun|sunrise|night|dark|moon|day|daytime|daylight|light mode|turn (on|off) the light)\b|太阳|夜|黑|天亮|白天|关灯|开灯/i, async q => {
       const dark = Site.root.dataset.theme === 'dark', wantDay = /\bday|turn on|light mode|sunrise|白天|天亮|开灯/i.test(q), wantNight = !wantDay && /night|dark|moon|turn off|夜|黑|关灯/i.test(q);
@@ -131,5 +132,5 @@
   ['pointerdown', 'wheel', 'touchstart'].forEach(k => addEventListener(k, e => { if (busy && e.isTrusted && !(e.target.closest && e.target.closest('#run'))) stopped = true; }, { passive: true, capture: true }));
   addEventListener('keydown', e => { if (busy && e.isTrusted) stopped = true; }, true);
   addEventListener('scroll', () => { if (home) rest(); }, { passive: true }); addEventListener('resize', () => { if (home) rest(); }); addEventListener('load', () => { if (home) rest(); }); rest();
-  Site.agent = { run, point: () => point(false), rank, get busy() { return busy; } };
+  Site.agent = { run, say: t => say(t, 'end'), nod: async () => { if (!busy) { me.classList.add('down'); await sleep(140); me.classList.remove('down'); await sleep(140); me.classList.add('down'); await sleep(140); me.classList.remove('down'); } }, point: () => point(false), rank, get busy() { return busy; } };
 })();

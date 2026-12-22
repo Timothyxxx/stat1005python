@@ -16,10 +16,10 @@
     css: n => getComputedStyle(root).getPropertyValue(n).trim(),
     esc: s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
     // The short name something would have in an accessibility tree.
-    nameOf(el) {
+    nameOf(el, max = 70) {
       if (!el) return '';
       const t = el.getAttribute('aria-label') || (el.labels && el.labels[0] && el.labels[0].innerText) || el.alt || el.placeholder || el.innerText || el.id || el.tagName.toLowerCase();
-      return t.replace(/\s+/g, ' ').trim().slice(0, 70);
+      return t.replace(/\s+/g, ' ').trim().slice(0, max);
     },
     toast(msg) {
       const t = $('#toast'); t.textContent = msg; t.classList.add('show');
