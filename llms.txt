@@ -1,6 +1,6 @@
 # Tianbao Xie (谢天宝)
 
-> PhD researcher at the University of Hong Kong working on agents that use computers. Lead author of OSWorld.
+> PhD researcher at the University of Hong Kong working on agents that use computers. Lead author of OSWorld, the benchmark OpenAI and Anthropic have both reported computer-use results on.
 
 Email: tbxie@cs.hku.hk or tianbaoxiexxx@gmail.com. GitHub: Timothyxxx. X: @TianbaoX.
 

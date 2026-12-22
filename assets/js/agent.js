@@ -3,10 +3,11 @@
 (function () {
   const { $, $$, sleep, calm, papers, state, nameOf, esc, clamp } = Site;
   const me = $('#agent'), log = $('#log'), form = $('#ask'), input = $('#task'), cabin = $('.cabin'), win = $('#window');
-  let x = 0, y = 0, home = true, busy = false, stopped = false, zh = false, scrolls = 0;
+  let x = 0, y = 0, away = false, home = true, busy = false, stopped = false, zh = false, scrolls = 0;
   const Stop = Symbol('stop'), check = () => { if (stopped) throw Stop; };
-  const put = () => { me.style.transform = `translate(${x}px,${y}px)`; me.style.opacity = home && y < 62 ? 0 : 1; };
-  function rest() { const r = cabin.getBoundingClientRect(); x = Math.min(r.left + r.width * .8, innerWidth - 62); y = r.top + r.height * .772; put(); }
+  const put = () => { me.style.transform = `translate(${x}px,${y}px)`; me.style.opacity = home && (y < 62 || away) ? 0 : 1; };
+  // At home on the deck. While the cabin is still below the fold it waits in the right margin, then walks over as you scroll.
+  function rest() { const r = cabin.getBoundingClientRect(), dx = Math.min(r.left + r.width * .8, innerWidth - 62), dy = r.top + r.height * .772, floor = innerHeight - 118, t = clamp((dy - floor) / 260, 0, 1); away = innerWidth <= 860 && dy > floor + 6; x = dx + (innerWidth - 46 - dx) * t; y = Math.min(dy, floor); put(); }
   const L = (en, cn) => zh ? cn : en;
 
   function say(text, cls) { const p = document.createElement('p'); p.className = cls || ''; p.textContent = text; log.append(p); while (log.children.length > 60) log.firstElementChild.remove(); log.scrollTop = log.scrollHeight; return p; }
@@ -97,6 +98,7 @@
     [/^(hi|hello|hey|yo|你好|嗨)/i, async () => { await press(); done(L('Hello. Give me something to do.', '你好，给我点事做吧。')); }]
   ];
   async function plan(q) {
+    if (/fuxuan|\bfriends?\b|朋友|好友|合照里|旁边/i.test(q) && !/paper|论文/i.test(q)) { await hover($('#friend h3')); return done(L('Fuxuan Wei, his good friend. They wrote GL-GIN together, and that is the two of them in the photo.', '他的好朋友 Fuxuan Wei。两人一起写了 GL-GIN，照片里就是他们俩。')); }
     const n = N(q), who = people.find(p => n.includes(p[1])) || (/\bwith\b|by|和|与|跟/.test(q) && people.find(p => { const l = p[1].split(' ').pop(); return l.length > 3 && new RegExp('\\b' + l + '\\b').test(n); }));
     const venue = (n.match(/neurips|iclr|icml|emnlp|colm|ijcai|\bacl\b/) || [])[0], year = (n.match(/\b20[12]\d\b/) || [])[0], first = /first.author|lead author|一作|第一作者/.test(n);
     if (who) { await think(L(`Searching the list for ${who[0]}.`, `按 ${who[0]} 搜一下。`)); return filterPapers([who[0], venue, year].filter(Boolean).join(' ')); }

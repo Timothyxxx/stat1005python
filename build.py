@@ -178,7 +178,7 @@ CLOUD = '<svg viewBox="0 0 300 100" aria-hidden="true"><path d="M20 92c-22-2-24-
 
 def llms():
     out = ["# Tianbao Xie (谢天宝)", "",
-           "> PhD researcher at the University of Hong Kong working on agents that use computers. Lead author of OSWorld.", "",
+           "> PhD researcher at the University of Hong Kong working on agents that use computers. Lead author of OSWorld, the benchmark OpenAI and Anthropic have both reported computer-use results on.", "",
            "Email: tbxie@cs.hku.hk or tianbaoxiexxx@gmail.com. GitHub: Timothyxxx. X: @TianbaoX.", "",
            "This homepage is also a small test environment. In the browser console, `env.tasks` lists eight tasks, "
            "`env.reset(id)` starts one, `env.observe()` returns the accessibility tree, `env.step(\"pyautogui.click(x, y)\")` acts, "

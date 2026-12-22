@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Tianbao Xie</title>
-<meta name="claude:search" content="Personal homepage of Tianbao Xie, a researcher on computer-use agents. An illustrated orange cabin has a scripted agent in its window that moves a mouse and operates the page. Visitors can play small versions of five papers, search all papers, and take eight checked tasks. Portfolio, academic homepage, interactive website.">
+<meta name="claude:search" content="Personal homepage of Tianbao Xie, a researcher on computer-use agents. It opens with a photo of him and a friend by an orange cabin, then a drawing of that cabin with a scripted agent in its window that moves a mouse and operates the page. Visitors can play small versions of five papers, search all papers, and take eight checked tasks. Portfolio, academic homepage, interactive website.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Tianbao Xie works on AI agents that use computers. PhD researcher at the University of Hong Kong and lead author of OSWorld.">
+<meta name="description" content="Anything you can do on a computer, an AI should be able to do for you. Tianbao Xie works on making that true. Lead author of OSWorld, PhD researcher at the University of Hong Kong.">
 <meta property="og:title" content="Tianbao Xie">
-<meta property="og:description" content="AI agents that use computers. This homepage is one of their test environments.">
+<meta property="og:description" content="Anything you can do on a computer, an AI should be able to do for you.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://timothyxxx.github.io/">
 <meta property="og:image" content="https://timothyxxx.github.io/assets/img/og.png">
@@ -23,7 +23,7 @@
 
 <header class="bar">
   <a class="me" href="#home">Tianbao Xie</a>
-  <nav aria-label="Sections"><a href="#play">Try the papers</a><a href="#papers">All papers</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#cabin">The agent</a><a href="#play">Try the papers</a><a href="#papers">All papers</a><a href="#background">Background</a><a href="#contact">Contact</a></nav>
   <div class="views" role="group" aria-label="See this page as">
     <span>See this page as</span>
     <button type="button" data-view="page" aria-pressed="true">a person</button><button type="button" data-view="marks" aria-pressed="false">marks</button><button type="button" data-view="tree" aria-pressed="false">a tree</button>
@@ -35,19 +35,36 @@
   <button type="button" id="sun" aria-label="Switch between day and night"></button>
   <div class="cloud c1">{{CLOUD}}</div><div class="cloud c2">{{CLOUD}}</div><div class="cloud c3">{{CLOUD}}</div>
   <div class="stars" aria-hidden="true"></div>
+  <div class="first">
+    <div class="intro">
+      <h1>Tianbao Xie <span lang="zh-Hans">谢天宝</span></h1>
+      <p class="lead">Anything you can do on a computer, an AI should be able to do for you.</p>
+      <p class="claim">I work on making that true. In 2024 I led <a href="#p-osworld">OSWorld</a>, which gave AI agents a real computer and checked what they could finish. The best one managed 12%. <a href="https://openai.com/index/computer-using-agent/">OpenAI</a> and <a href="https://www.anthropic.com/news/developing-computer-use">Anthropic</a> took up the test, and labs now report more than 80% on its verified version. So we made <a href="#p-osworld2">a much harder one</a>.</p>
+      <p class="where">PhD researcher, the University of Hong Kong</p>
+      <p class="social"><a href="https://scholar.google.com/citations?user=8sdGK_0AAAAJ">Google Scholar</a><a href="https://github.com/Timothyxxx">GitHub</a><a href="https://x.com/TianbaoX">X</a><a href="https://www.linkedin.com/in/tianbao-xie-40688b191/">LinkedIn</a></p>
+    </div>
+    <figure class="photo">
+      <div class="pane"><div class="shot" id="shot" tabindex="0" role="application" aria-label="Photo of two hikers sitting in front of an orange cabin. Click the thing named in the instruction. With the keyboard, move the crosshair with the arrow keys and press Enter.">
+        <img src="assets/img/cabin.webp" width="1225" height="908" alt="Tianbao and his friend Fuxuan Wei sitting on a wooden deck in front of an orange cabin with a wide window">
+        <svg id="g-svg" viewBox="0 0 1225 908" aria-hidden="true"></svg>
+      </div></div>
+      <figcaption>With my good friend <a href="#friend">Fuxuan Wei</a></figcaption>
+      <div class="g-row"><b id="g-task">Click the red cap</b><p id="g-out">Agents take this test all day: one instruction, one pixel.</p><button type="button" id="g-none">It isn't in the picture</button><button type="button" id="g-agent">Let the agent try</button></div>
+    </figure>
+  </div>
+
+  <div class="scene" id="cabin">
   {{LAND}}
-  <div class="intro">
-    <h1>Tianbao Xie <span lang="zh-Hans">谢天宝</span></h1>
-    <p class="lead">I work on AI agents that use a computer the way you do: look at the screen, move the mouse, type.</p>
-    <p>PhD researcher at the University of Hong Kong. Lead author of OSWorld, the test many computer-use agents are measured on.</p>
-    <p class="social"><a href="https://scholar.google.com/citations?user=8sdGK_0AAAAJ">Google Scholar</a><a href="https://github.com/Timothyxxx">GitHub</a><a href="https://x.com/TianbaoX">X</a><a href="https://www.linkedin.com/in/tianbao-xie-40688b191/">LinkedIn</a></p>
+  <div class="moved">
+    <h2>An agent has moved into the cabin</h2>
+    <p>Tell it what you are looking for. It takes the mouse and does it on this page, while you watch.</p>
   </div>
   <div class="cabin">
     {{CABIN}}
     <div class="upstairs" id="clocks"><p data-tz="Asia/Hong_Kong"><i></i><b>--:--</b><span>Hong Kong</span><abbr title="Hong Kong">HK</abbr></p><p data-tz="America/Los_Angeles"><i></i><b>--:--</b><span>San Francisco</span><abbr title="San Francisco">SF</abbr></p></div>
     <div class="win" id="window">
       <div class="log" id="log" role="log" aria-label="What the agent is doing" tabindex="0">
-        <p>An agent lives here. Give it a task and it will take the mouse and do it on this page.</p>
+        <p>Hello. What shall I do?</p>
         <p class="try"><button type="button" data-task="Find his robotics paper">Find his robotics paper</button><button type="button" data-task="Which papers did he write with Victor Zhong?">Papers with Victor Zhong</button><button type="button" data-task="How do I contact him?">How do I contact him?</button><button type="button" data-task="Turn off the sun">Turn off the sun</button></p>
       </div>
       <form id="ask"><label class="vh" for="task">Task for the agent</label><input id="task" autocomplete="off" maxlength="140" placeholder="Give it a task"><button id="run">Run</button></form>
@@ -67,21 +84,20 @@
     </div>
   </div>
   {{BLADES}}
+  </div>
 </section>
 
 <section id="about" class="wrap about">
-  <div class="photo">
-    <p class="ask-line"><span id="g-task">Click the red cap</span></p>
-    <div class="shot" id="shot" tabindex="0" role="application" aria-label="Photo of two hikers sitting in front of an orange cabin. Click the thing named in the instruction. With the keyboard, move the crosshair with the arrow keys and press Enter.">
-      <img src="assets/img/cabin.webp" width="1225" height="908" alt="Tianbao and a friend sitting on a wooden deck in front of an orange cabin with a wide window">
-      <svg id="g-svg" viewBox="0 0 1225 908" aria-hidden="true"></svg>
-    </div>
-    <div class="g-row"><p id="g-out">One instruction, one pixel. Computer-use agents take this test thousands of times a day.</p><button type="button" id="g-none">It isn't in the picture</button><button type="button" id="g-agent">Let the agent try</button></div>
-  </div>
   <div class="bio">
     <h2>From saying things to doing them</h2>
     <p>I am a PhD researcher at <a href="https://www.hku.hk/">the University of Hong Kong</a>, advised by <a href="https://taoyds.github.io/">Tao Yu</a>, <a href="https://ikekonglp.github.io/">Lingpeng Kong</a> and <a href="https://scholar.google.com.hk/citations?user=TwSParMAAAAJ&amp;hl=en">Ben Kao</a>, with a lot of good advice from <a href="https://www.victorzhong.com/">Victor Zhong</a>.</p>
     <p>I want language models to take work off people's hands. So I build the places where agents practise, the checks that show whether they really finished, and sometimes the agents.</p>
+    <div class="friend" id="friend">
+      <h3>My good friend Fuxuan Wei</h3>
+      <p>The other half of the photo at the top. We wrote <a href="#p-gl-gin">GL-GIN</a> together in 2021, a model that works out several intents from one sentence. Fuxuan has since worked on getting language models to <a href="https://aclanthology.org/people/fuxuan-wei">reason across languages and answer faster</a>.</p>
+    </div>
+  </div>
+  <div class="recent">
     <h3>Recently</h3>
     <ul class="news">
 {{NEWS}}
