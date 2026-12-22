@@ -34,7 +34,7 @@
     else { const i = next(k); if (k === 'dont' && i === 2) $('#sun').click(); if (k === 'knock') Site.agent.nod(); }
   });
   // One tab stop, then arrow keys, like any other menu.
-  const focus = i => { items.forEach((b, n) => { b.tabIndex = n === i ? 0 : -1; }); items[i].focus({ preventScroll: true }); };
+  const focus = i => { items.forEach((b, n) => { b.tabIndex = n === i ? 0 : -1; }); items[i].focus({ preventScroll: true }); menu.scrollLeft = items[i].offsetLeft - 40; };
   items.forEach((b, n) => { b.tabIndex = n ? -1 : 0; });
   menu.addEventListener('keydown', e => {
     const i = items.indexOf(document.activeElement), n = items.length, to = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
