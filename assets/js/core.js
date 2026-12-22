@@ -53,8 +53,9 @@
   $('#sun').addEventListener('click', () => Site.setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
   $$('.copy').forEach(b => b.addEventListener('click', () => Site.copy(b.dataset.copy, 'Email address copied')));
 
-  const clock = $('#clock'), fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Hong_Kong' });
-  const tick = () => { clock.textContent = fmt.format(new Date()); }; tick(); setInterval(tick, 10000);
+  // Two clocks upstairs. The dot is a sun by day and a moon by night, there.
+  const clocks = $$('#clocks p').map(p => [p, new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: p.dataset.tz })]);
+  const tick = () => clocks.forEach(([p, f]) => { const t = f.format(new Date()), h = +t.slice(0, 2); $('b', p).textContent = t; $('i', p).className = h >= 6 && h < 18 ? 'day' : ''; }); tick(); setInterval(tick, 5000);
 
   // A little depth in the landscape when the mouse moves.
   const sky = $('.sky'), layers = $$('.land [data-depth]');

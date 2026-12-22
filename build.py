@@ -167,7 +167,7 @@ def cabin():
 <rect class="trim" x="950" y="188" width="66" height="22"/>
 <rect class="trim" x="566" y="32" width="408" height="28"/><rect class="dim" x="604" y="60" width="334" height="9"/>
 <rect class="trim" x="590" y="60" width="13" height="130"/><rect class="trim" x="938" y="60" width="13" height="592"/><rect class="trim" x="40" y="210" width="13" height="442"/>
-<rect class="trim" x="668" y="84" width="212" height="92"/><rect class="frame" x="680" y="96" width="188" height="68"/>
+<rect class="trim" x="628" y="76" width="284" height="108"/><rect class="frame" x="639" y="87" width="262" height="86"/>
 <rect class="trim" x="112" y="238" width="776" height="396"/><rect class="frame" x="126" y="252" width="748" height="370"/>
 <rect class="deck" x="-24" y="652" width="1050" height="24"/><g class="plank">{planks}</g><rect class="deckside" x="-24" y="676" width="1050" height="14"/>
 {steps}</svg>'''

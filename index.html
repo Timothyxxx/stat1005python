@@ -60,11 +60,11 @@
 <rect class="trim" x="950" y="188" width="66" height="22"/>
 <rect class="trim" x="566" y="32" width="408" height="28"/><rect class="dim" x="604" y="60" width="334" height="9"/>
 <rect class="trim" x="590" y="60" width="13" height="130"/><rect class="trim" x="938" y="60" width="13" height="592"/><rect class="trim" x="40" y="210" width="13" height="442"/>
-<rect class="trim" x="668" y="84" width="212" height="92"/><rect class="frame" x="680" y="96" width="188" height="68"/>
+<rect class="trim" x="628" y="76" width="284" height="108"/><rect class="frame" x="639" y="87" width="262" height="86"/>
 <rect class="trim" x="112" y="238" width="776" height="396"/><rect class="frame" x="126" y="252" width="748" height="370"/>
 <rect class="deck" x="-24" y="652" width="1050" height="24"/><g class="plank"><path d="M-20 652v20"/><path d="M26 652v20"/><path d="M72 652v20"/><path d="M118 652v20"/><path d="M164 652v20"/><path d="M210 652v20"/><path d="M256 652v20"/><path d="M302 652v20"/><path d="M348 652v20"/><path d="M394 652v20"/><path d="M440 652v20"/><path d="M486 652v20"/><path d="M532 652v20"/><path d="M578 652v20"/><path d="M624 652v20"/><path d="M670 652v20"/><path d="M716 652v20"/><path d="M762 652v20"/><path d="M808 652v20"/><path d="M854 652v20"/><path d="M900 652v20"/><path d="M946 652v20"/><path d="M992 652v20"/></g><rect class="deckside" x="-24" y="676" width="1050" height="14"/>
 <rect class="deck" x="-34" y="684" width="84" height="11"/><rect class="deck" x="-64" y="712" width="84" height="11"/><rect class="deck" x="-94" y="740" width="84" height="11"/><rect class="deck" x="-124" y="768" width="84" height="11"/><rect class="deck" x="-154" y="796" width="84" height="11"/></svg>
-    <div class="upstairs"><span id="clock">--:--</span><small>in Hong Kong</small></div>
+    <div class="upstairs" id="clocks"><p data-tz="Asia/Hong_Kong"><i></i><b>--:--</b><span>Hong Kong</span><abbr title="Hong Kong">HK</abbr></p><p data-tz="America/Los_Angeles"><i></i><b>--:--</b><span>San Francisco</span><abbr title="San Francisco">SF</abbr></p></div>
     <div class="win" id="window">
       <div class="log" id="log" role="log" aria-label="What the agent is doing" tabindex="0">
         <p>An agent lives here. Give it a task and it will take the mouse and do it on this page.</p>
@@ -155,12 +155,13 @@
     <div class="say">
       <h3 id="h-osworld">Give it the whole computer</h3>
       <p>OSWorld put agents on a real desktop with 369 tasks, and a script to check what they actually did. When it came out, people finished 72% of the tasks and the best model finished 12%.</p>
-      <p>This page works the same way. Here are eight tasks, each with a checker. You go first.</p>
-      <div class="bars" id="bars"><div><span>People on OSWorld, 2024</span><i style="--v:72.36%"></i><b>72%</b></div><div><span>Best model at release</span><i style="--v:12.24%"></i><b>12%</b></div><div class="you"><span>You, on this page</span><i style="--v:0%"></i><b>0 of 8</b></div></div>
+      <p>This page works the same way. Here are eight tasks, each with a checker. Try one yourself, or watch the agent from the cabin do it.</p>
+      <div class="bars" id="bars"><div><span>People on OSWorld, 2024</span><i style="--v:72.36%"></i><b>72%</b></div><div><span>Best model at release</span><i style="--v:12.24%"></i><b>12%</b></div><div class="you"><span>You, on this page</span><i style="--v:0%"></i><b>0 of 8</b></div><div class="bot"><span>The agent in the cabin</span><i style="--v:0%"></i><b>0 of 8</b></div></div>
       <p class="cite"><a href="#p-osworld">OSWorld</a>, NeurIPS 2024</p>
     </div>
     <div class="do">
       <ol id="tasks"></ol>
+      <div class="all"><button type="button" id="watch-all">Watch the agent take all eight</button><p>It has seen the answers, so go easy on the comparison.</p></div>
       <div class="byo">
         <p>Have an agent of your own? Send it here. It can use the page like a person, or call <code>env.step("pyautogui.click(x, y)")</code> from the console.</p>
         <button type="button" id="byo">Copy a prompt for your agent</button>
@@ -464,7 +465,7 @@
 </footer>
 
 <aside id="strip" aria-label="Action log">
-  <div id="taskbar" hidden><b id="tb-n"></b><span id="tb-t"></span><button type="button" id="tb-fail">Can't be done</button><button type="button" id="tb-stop">Stop</button></div>
+  <div id="taskbar" hidden><b id="tb-n"></b><span id="tb-t" aria-live="polite"></span><button type="button" id="tb-where">Show me where</button><button type="button" id="tb-fail">Can't be done</button><button type="button" id="tb-next">Next task</button><button type="button" id="tb-back">Back to the list</button><button type="button" id="tb-stop">Stop</button></div>
   <div class="s-row"><code id="act">Everything you do here is an action.</code><span id="steps">0 steps</span><button type="button" id="replay">Replay</button></div>
 </aside>
 <div id="marks" aria-hidden="true"></div>

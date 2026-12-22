@@ -44,7 +44,7 @@
   </div>
   <div class="cabin">
     {{CABIN}}
-    <div class="upstairs"><span id="clock">--:--</span><small>in Hong Kong</small></div>
+    <div class="upstairs" id="clocks"><p data-tz="Asia/Hong_Kong"><i></i><b>--:--</b><span>Hong Kong</span><abbr title="Hong Kong">HK</abbr></p><p data-tz="America/Los_Angeles"><i></i><b>--:--</b><span>San Francisco</span><abbr title="San Francisco">SF</abbr></p></div>
     <div class="win" id="window">
       <div class="log" id="log" role="log" aria-label="What the agent is doing" tabindex="0">
         <p>An agent lives here. Give it a task and it will take the mouse and do it on this page.</p>
@@ -131,12 +131,13 @@
     <div class="say">
       <h3 id="h-osworld">Give it the whole computer</h3>
       <p>OSWorld put agents on a real desktop with 369 tasks, and a script to check what they actually did. When it came out, people finished 72% of the tasks and the best model finished 12%.</p>
-      <p>This page works the same way. Here are eight tasks, each with a checker. You go first.</p>
-      <div class="bars" id="bars"><div><span>People on OSWorld, 2024</span><i style="--v:72.36%"></i><b>72%</b></div><div><span>Best model at release</span><i style="--v:12.24%"></i><b>12%</b></div><div class="you"><span>You, on this page</span><i style="--v:0%"></i><b>0 of 8</b></div></div>
+      <p>This page works the same way. Here are eight tasks, each with a checker. Try one yourself, or watch the agent from the cabin do it.</p>
+      <div class="bars" id="bars"><div><span>People on OSWorld, 2024</span><i style="--v:72.36%"></i><b>72%</b></div><div><span>Best model at release</span><i style="--v:12.24%"></i><b>12%</b></div><div class="you"><span>You, on this page</span><i style="--v:0%"></i><b>0 of 8</b></div><div class="bot"><span>The agent in the cabin</span><i style="--v:0%"></i><b>0 of 8</b></div></div>
       <p class="cite"><a href="#p-osworld">OSWorld</a>, NeurIPS 2024</p>
     </div>
     <div class="do">
       <ol id="tasks"></ol>
+      <div class="all"><button type="button" id="watch-all">Watch the agent take all eight</button><p>It has seen the answers, so go easy on the comparison.</p></div>
       <div class="byo">
         <p>Have an agent of your own? Send it here. It can use the page like a person, or call <code>env.step("pyautogui.click(x, y)")</code> from the console.</p>
         <button type="button" id="byo">Copy a prompt for your agent</button>
@@ -226,7 +227,7 @@
 </footer>
 
 <aside id="strip" aria-label="Action log">
-  <div id="taskbar" hidden><b id="tb-n"></b><span id="tb-t"></span><button type="button" id="tb-fail">Can't be done</button><button type="button" id="tb-stop">Stop</button></div>
+  <div id="taskbar" hidden><b id="tb-n"></b><span id="tb-t" aria-live="polite"></span><button type="button" id="tb-where">Show me where</button><button type="button" id="tb-fail">Can't be done</button><button type="button" id="tb-next">Next task</button><button type="button" id="tb-back">Back to the list</button><button type="button" id="tb-stop">Stop</button></div>
   <div class="s-row"><code id="act">Everything you do here is an action.</code><span id="steps">0 steps</span><button type="button" id="replay">Replay</button></div>
 </aside>
 <div id="marks" aria-hidden="true"></div>

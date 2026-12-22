@@ -132,5 +132,13 @@
   ['pointerdown', 'wheel', 'touchstart'].forEach(k => addEventListener(k, e => { if (busy && e.isTrusted && !(e.target.closest && e.target.closest('#run'))) stopped = true; }, { passive: true, capture: true }));
   addEventListener('keydown', e => { if (busy && e.isTrusted) stopped = true; }, true);
   addEventListener('scroll', () => { if (home) rest(); }, { passive: true }); addEventListener('resize', () => { if (home) rest(); }); addEventListener('load', () => { if (home) rest(); }); rest();
-  Site.agent = { run, say: t => say(t, 'end'), nod: async () => { if (!busy) { me.classList.add('down'); await sleep(140); me.classList.remove('down'); await sleep(140); me.classList.add('down'); await sleep(140); me.classList.remove('down'); } }, point: () => point(false), rank, get busy() { return busy; } };
+  // Presses something that is fixed to the screen, without scrolling to it.
+  async function tap(el) { const [a, b, s] = mid(el); await move(a, b, s); await press(); act(`pyautogui.click(${Math.round(a)}, ${Math.round(b)})`, nameOf(el).slice(0, 40)); el.click(); }
+  // Hands the mouse to fn. Resolves to false if the visitor took it back.
+  async function drive(fn) {
+    if (busy) return false; busy = Site.busy = true; stopped = false; zh = false; const f0 = $('.log .try'); if (f0) log.replaceChildren(); if (home) rest();
+    try { await fn({ click, type, think, tap, hover, move, press, act, view, wait: async ms => { await sleep(ms); check(); } }); return true; }
+    catch (e) { if (e !== Stop) throw e; return false; } finally { busy = Site.busy = false; stopped = false; }
+  }
+  Site.agent = { run, drive, home() { home = true; rest(); }, say: t => say(t, 'end'), nod: async () => { if (!busy) { me.classList.add('down'); await sleep(140); me.classList.remove('down'); await sleep(140); me.classList.add('down'); await sleep(140); me.classList.remove('down'); } }, point: () => point(false), rank, get busy() { return busy; } };
 })();
